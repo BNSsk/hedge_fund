@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hedging report · Mithya Retail Fund</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
+  <link rel="icon" href="data:,">
+  <script defer src="{{ url_for('static', filename='report.js') }}"></script>
+</head>
+<body>
+  <header><div class="masthead"><strong>Mithya Retail Fund</strong><span>Fund Accounting</span></div></header>
+  <main>
+    <h1>Monthly hedging report</h1>
+    <noscript>
+      <form method="get" action="{{ url_for('index') }}">
+        <label for="select-month">Report month</label>
+        <input type="month" id="select-month" name="month" value="{{ selection }}" required>
+        <button type="submit">Set report month</button>
+      </form>
+      <style>.month-selector { display: none; }</style>
+    </noscript>
+    <form method="post" action="{{ url_for('download', month=selection) }}" enctype="multipart/form-data">
+      {% if error %}<div role="alert">{{ error }}</div>{% endif %}
+      <div class="month-selector">
+        <label for="month">Report month</label>
+        <input type="month" id="month" value="{{ selection }}" required>
+      </div>
+      <noscript><p>Report month <strong>{{ selection }}</strong></p></noscript>
+      <dl id="periods" aria-live="polite" hidden>
+        <div><dt>NAV</dt><dd id="nav"></dd></div>
+        <div><dt>Redemptions</dt><dd id="red"></dd></div>
+        <div><dt>Subscriptions</dt><dd id="sub"></dd></div>
+      </dl>
+      <label for="upload">Transfer-agent workbook</label>
+      <p id="upload-help">Choose the approved .xlsx file covering the report month and the preceding month.</p>
+      <input type="file" id="upload" name="upload" accept=".xlsx" aria-describedby="upload-help" required>
+      <button type="submit">Generate and download</button>
+    </form>
+  </main>
+</body>
+</html>

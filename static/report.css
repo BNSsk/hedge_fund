@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 "Inter", "Segoe UI", sans-serif;
+  color: #182d29;
+  background: #f4f5ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #173c35; color: #fff; }
+.masthead {
+  max-width: 70rem; margin: auto; padding: 1.2rem 5vw;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+}
+.masthead strong { font-family: "Spectral", Georgia, serif; font-size: 1.35rem; }
+.masthead span { color: #d5e2d9; font-size: .9rem; }
+main { width: min(100% - 2.5rem, 43rem); margin: clamp(2.5rem, 8vh, 5rem) auto; }
+h1 { font: 500 clamp(2.05rem, 6.4vw, 3.2rem)/1.12 "Spectral", Georgia, serif; margin: 0 0 1.8rem; }
+form { border: 1px solid #ccd5cc; border-top: 3px solid #497265; background: #fff; padding: clamp(1.2rem, 4vw, 2.3rem); }
+label { display: block; font-weight: 650; margin-bottom: .45rem; }
+input, button { font: inherit; }
+input { max-width: 100%; color: inherit; }
+input[type=month] { padding: .55rem .8rem; border: 1px solid #8a9b93; border-radius: .2rem; }
+dl { margin: 1.05rem 0 1.6rem; padding: .9rem 0; border-block: 1px solid #d7ded7; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+[hidden] { display: none; }
+dt, #upload-help { color: #4d6058; font-size: .88rem; }
+dd { margin: .15rem 0 0; font-weight: 600; }
+label[for=upload] { margin-top: 1.4rem; }
+#upload-help { margin: 0 0 .7rem; }
+input[type=file] { width: 100%; padding: .75rem; border: 1px dashed #99aaa0; border-radius: .25rem; background: #fafbf7; }
+input::file-selector-button { font: inherit; cursor: pointer; margin-right: .7rem; border: 1px solid #acb8ae; border-radius: .18rem; background: #fff; color: #173c35; padding: .3rem .65rem; }
+button { display: block; margin-top: 1.8rem; padding: .7rem 1.1rem; background: #1d4e42; color: #fff; border: 0; border-radius: .25rem; font-weight: 600; cursor: pointer; }
+button:hover { background: #153c32; }
+:focus-visible { outline: 3px solid #397f96; outline-offset: 3px; }
+[role=alert] { margin-bottom: 1.4rem; padding: .8rem 1rem; border-left: 3px solid #a8492d; background: #fcf2eb; color: #712f1e; }
+@media (max-width: 27rem) { .masthead { flex-wrap: wrap; gap: .2rem 1rem; } dl { font-size: .88rem; } }
