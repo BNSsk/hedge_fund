@@ -1,0 +1,27 @@
+# The Fund Accounting Portal database. Everything is local: nothing leaves this machine.
+# If port 13306 is already in use, start this with: PORT=23306 docker compose up -d
+services:
+  mysql:
+    build: .
+    ports:
+      - "${PORT:-13306}:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: portal_dev_root
+      MYSQL_DATABASE: fund_accounting
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pportal_dev_root"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "${UI_PORT:-8081}:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
